@@ -186,7 +186,7 @@ If you use the dataset, please cite the Zenodo record and the accompanying artic
 
 ```bibtex
 @dataset{rf_forest_fire_perimeters_2001_2024_v4_final,
-  author    = {[Author(s)]},
+  author    = {Vladimirova, Nadezhda and Malakhova, Ekaterina},
   title     = {Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)},
   year      = {2026},
   publisher = {Zenodo},
@@ -196,9 +196,9 @@ If you use the dataset, please cite the Zenodo record and the accompanying artic
 }
 ```
 
-> [Author(s)] (2026). *Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25337579
+> Vladimirova, N., & Malakhova, E. (2026). *Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25337579
 
-> [Author(s)] (2026). Multi-tier dated forest fire perimeter dataset for European Russia and the Urals, 2001–2024. *Forestry Information (Lesokhozyaystvennaya informatsiya)* — citation to be added upon publication.
+> Vladimirova, N., & Malakhova, E. (2026). Multi-tier dated forest fire perimeter dataset for European Russia and the Urals, 2001–2024. *Forestry Information (Lesokhozyaystvennaya informatsiya)* — citation to be added upon publication.
 
 ## License
 
@@ -207,4 +207,4 @@ If you use the dataset, please cite the Zenodo record and the accompanying artic
 
 ## Contact
 
-[Your Name] — [your.email@domain.org] | ORCID: [0000-0000-0000-0000]
+Nadezhda Vladimirova — ORCID: [0009-0006-9796-1140](https://orcid.org/0009-0006-9796-1140); Ekaterina Malakhova — ORCID: [0000-0003-1508-3008](https://orcid.org/0000-0003-1508-3008)
