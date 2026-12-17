@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-GITHUB-USER/rf-forest-fire-perimeters-2001-2024/blob/main/notebooks/quickstart_colab.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nadiopt-cell/rf-forest-fire-perimeters-2001-2024/blob/main/notebooks/quickstart_colab.ipynb)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 Open, reproducible code accompanying the dataset **`fires_rf_forest_2001_2024_v4_final.gpkg`** (Zenodo, CC BY 4.0) and the data paper *"Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals, 2001–2024"* published in *Forestry Information (Lesokhozyaystvennaya informatsiya)*.
@@ -65,7 +65,7 @@ rf-forest-fire-perimeters-2001-2024/
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USER/rf-forest-fire-perimeters-2001-2024.git
+git clone https://github.com/nadiopt-cell/rf-forest-fire-perimeters-2001-2024.git
 cd rf-forest-fire-perimeters-2001-2024
 python -m venv .venv
 # Windows: .venv\Scripts\activate ; Linux/macOS: source .venv/bin/activate
