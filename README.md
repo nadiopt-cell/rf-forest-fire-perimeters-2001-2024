@@ -80,6 +80,21 @@ All paths and thresholds are defined in `config.example.py`. To customize them, 
 cp config.example.py config.py
 ```
 
+### Running scripts out of the box
+
+`config.example.py` resolves paths relative to the repository root, so scripts can be started from any working directory without creating `config.py`. The data directory is auto-detected in this order:
+
+1. environment variable `FIRES_DATA_DIR`;
+2. `./data` inside the repository;
+3. `../data` next to the repository (e.g. the project folder that contains both `data/` and the repository folder).
+
+```bash
+pip install -r requirements.txt
+python src/make_figures.py
+```
+
+With the Zenodo dataset in `data/`, this immediately builds `figures/fig1_spatial_distribution`, `fig2_workflow`, and `fig3_temporal_dynamics` (PNG 300 dpi + PDF). Figure 4 additionally needs the validation CSVs (`--val-dir data/nbr_val_firms_2001_2024`); if that directory is absent, `fig4` is skipped with a warning unless requested explicitly via `--figures fig4`.
+
 ## Quick start
 
 ### In Colab

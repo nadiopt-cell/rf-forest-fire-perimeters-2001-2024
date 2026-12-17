@@ -10,14 +10,34 @@ values defined here.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # ==================== PATHS ====================
-DATA_DIR = Path("./data")
+# Paths are resolved relative to this file (the repository root), so scripts
+# can be started from any working directory. The data directory is chosen as:
+#   1) environment variable FIRES_DATA_DIR (if set);
+#   2) ./data inside the repository;
+#   3) ../data next to the repository (e.g. project/data beside the repo folder).
+REPO_ROOT = Path(__file__).resolve().parent
+
+
+def _resolve_data_dir() -> Path:
+    """Locate the dataset directory (FIRES_DATA_DIR > ./data > ../data)."""
+    env_dir = os.environ.get("FIRES_DATA_DIR")
+    if env_dir:
+        return Path(env_dir).expanduser().resolve()
+    for candidate in (REPO_ROOT / "data", REPO_ROOT.parent / "data"):
+        if candidate.is_dir():
+            return candidate.resolve()
+    return (REPO_ROOT / "data").resolve()
+
+
+DATA_DIR = _resolve_data_dir()
 MASTER_GPKG = DATA_DIR / "fires_rf_forest_2001_2024_v4_final.gpkg"
 VAL_CSV_DIR = DATA_DIR / "nbr_val_firms_2001_2024"
 HANSEN_DIR = DATA_DIR / "hansen_gfc"
-FIG_OUT_DIR = Path("./figures")
+FIG_OUT_DIR = REPO_ROOT / "figures"
 
 # ==================== GOOGLE EARTH ENGINE ====================
 # Used only by the GEE export notebooks; never commit a real project ID.

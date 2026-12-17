@@ -83,7 +83,7 @@ def load_validation_csvs(val_dir: str | Path) -> pd.DataFrame:
     val_dir = Path(val_dir)
     csv_files = sorted(val_dir.glob("*.csv")) if val_dir.exists() else []
     if not csv_files:
-        raise SystemExit(
+        raise FileNotFoundError(
             f"Не найдены CSV валидации NBR vs FIRMS в {val_dir}. "
             "Укажите --val-dir или выберите рисунки без fig4 через --figures."
         )
@@ -593,7 +593,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = _build_parser().parse_args(argv)
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    explicit_figures = any(a == "--figures" or a.startswith("--figures=") for a in raw_argv)
+    args = _build_parser().parse_args(raw_argv)
     selected = [f.strip() for f in args.figures.split(",") if f.strip()]
     unknown = [f for f in selected if f not in FIGURES]
     if unknown:
@@ -604,7 +606,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     df = load_master(args.gpkg, args.layer) if any(f in {"fig1", "fig2", "fig3"} for f in selected) else None
-    val_df = load_validation_csvs(args.val_dir) if "fig4" in selected else None
+    val_df = None
+    if "fig4" in selected:
+        try:
+            val_df = load_validation_csvs(args.val_dir)
+        except FileNotFoundError as exc:
+            if explicit_figures:
+                raise SystemExit(str(exc)) from exc
+            print(f"[warn] {exc}\n[warn] Рисунок fig4 пропущен: нужны CSV валидации NBR vs FIRMS.")
+            selected.remove("fig4")
 
     all_files: list[Path] = []
     for fig_id in selected:
