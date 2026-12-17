@@ -1,7 +1,7 @@
 # Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25337579.svg)](https://doi.org/10.5281/zenodo.25337579)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nadiopt-cell/rf-forest-fire-perimeters-2001-2024/blob/main/notebooks/quickstart_colab.ipynb)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
@@ -34,7 +34,7 @@ Overall, 71.6% of total burned area (19.83 Mha, 172,387 polygons) is dated withi
 
 ## Data availability
 
-The dataset is hosted on Zenodo: **https://doi.org/10.5281/zenodo.XXXXXXX** (CC BY 4.0).
+The dataset is hosted on Zenodo: **https://doi.org/10.5281/zenodo.25337579** (CC BY 4.0).
 
 Data files are not stored in this repository (see `.gitignore`):
 
@@ -191,12 +191,12 @@ If you use the dataset, please cite the Zenodo record and the accompanying artic
   year      = {2026},
   publisher = {Zenodo},
   version   = {4.0 (v4_final)},
-  doi       = {10.5281/zenodo.XXXXXXX},
-  url       = {https://doi.org/10.5281/zenodo.XXXXXXX}
+  doi       = {10.5281/zenodo.25337579},
+  url       = {https://doi.org/10.5281/zenodo.25337579}
 }
 ```
 
-> [Author(s)] (2026). *Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+> [Author(s)] (2026). *Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25337579
 
 > [Author(s)] (2026). Multi-tier dated forest fire perimeter dataset for European Russia and the Urals, 2001–2024. *Forestry Information (Lesokhozyaystvennaya informatsiya)* — citation to be added upon publication.
 
