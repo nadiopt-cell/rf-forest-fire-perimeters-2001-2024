@@ -1,0 +1,10 @@
+# Python dependencies for rf-forest-fire-perimeters-2001-2024
+# GDAL/OGR (ogr2ogr) is also required on PATH for src/clean_schema_ogr2ogr.py.
+geopandas>=1.0
+pyogrio>=0.9
+rasterio>=1.3
+shapely>=2.0
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+requests>=2.31
