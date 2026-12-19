@@ -34,7 +34,7 @@ def _resolve_data_dir() -> Path:
 
 
 DATA_DIR = _resolve_data_dir()
-MASTER_GPKG = DATA_DIR / "fires_rf_forest_2001_2024_v4_final.gpkg"
+MASTER_GPKG = DATA_DIR / "fires_rf_forest_2001_2024_v5_final.gpkg"
 VAL_CSV_DIR = DATA_DIR / "nbr_val_firms_2001_2024"
 HANSEN_DIR = DATA_DIR / "hansen_gfc"
 FIG_OUT_DIR = REPO_ROOT / "figures"
@@ -43,10 +43,10 @@ FIG_OUT_DIR = REPO_ROOT / "figures"
 # Used only by the GEE export notebooks; never commit a real project ID.
 GEE_PROJECT = "your-gee-project-id"
 
-# ==================== DATASET CONSTANTS (v4_final) ====================
+# ==================== DATASET CONSTANTS (v5_final) ====================
 DATASET_LAYER = "fires_rf_forest"
 DATASET_EPSG = 4326
-DATASET_VERSION = "v4_final"
+DATASET_VERSION = "v5_final"
 
 # Base GABAM perimeters: area threshold (ha) and year-2000 polygon
 # tree-cover fraction thresholds (Hansen GFC treecover2000, % canopy cover).
@@ -75,7 +75,7 @@ HANSEN_LATS = ("60N", "70N")
 HANSEN_LONS = ("020E", "030E", "040E", "050E", "060E")
 
 # ==================== MASTER SCHEMA ====================
-# Exactly 36 attribute fields of the v4_final master GeoPackage (layer
+# Exactly 36 attribute fields of the v5_final master GeoPackage (layer
 # ``fires_rf_forest``, EPSG:4326), plus geometry. Legacy columns of early
 # versions (``year`` and 16 empty ``modis_*`` / ``viirs_*`` fields) are dropped.
 KEEP_COLS = (

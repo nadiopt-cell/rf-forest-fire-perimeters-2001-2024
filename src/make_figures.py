@@ -1,4 +1,4 @@
-"""Reproduce the four publication figures of the v4_final dataset article.
+"""Reproduce the four publication figures of the v5_final dataset article.
 
 Outputs PNG (300 dpi) and PDF versions of:
 
@@ -15,7 +15,7 @@ only attributes from the GeoPackage (``read_geometry=False``).
 Example::
 
     python src/make_figures.py \
-        --gpkg data/fires_rf_forest_2001_2024_v4_final.gpkg \
+        --gpkg data/fires_rf_forest_2001_2024_v5_final.gpkg \
         --val-dir data/nbr_val_firms_2001_2024 \
         --out-dir figures
 """
@@ -580,7 +580,7 @@ FIGURES = {
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Build the four publication figures (PNG 300 dpi + PDF).")
-    parser.add_argument("--gpkg", type=Path, default=cfg.MASTER_GPKG, help="Master GeoPackage (v4_final)")
+    parser.add_argument("--gpkg", type=Path, default=cfg.MASTER_GPKG, help="Master GeoPackage (v5_final)")
     parser.add_argument("--val-dir", type=Path, default=cfg.VAL_CSV_DIR, help="Directory with validation CSVs")
     parser.add_argument("--out-dir", type=Path, default=cfg.FIG_OUT_DIR, help="Output directory for figures")
     parser.add_argument("--layer", default=None, help="GeoPackage layer name (default: first layer)")

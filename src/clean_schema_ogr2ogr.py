@@ -1,4 +1,4 @@
-"""Streaming cleanup of a GeoPackage to the reference 36-column v4_final schema.
+"""Streaming cleanup of a GeoPackage to the reference 36-column v5_final schema.
 
 ``ogr2ogr`` (GDAL) copies features in a stream and applies the field selection
 inside GDAL/OGR, so geometries are never loaded into Python memory. Metadata is
@@ -12,7 +12,7 @@ Requires the ``ogr2ogr`` executable (GDAL >= 3.4) on PATH or passed via
 
     python src/clean_schema_ogr2ogr.py \
         --input data/fires_rf_forest_2001_2024_raw.gpkg \
-        --output data/fires_rf_forest_2001_2024_v4_final.gpkg
+        --output data/fires_rf_forest_2001_2024_v5_final.gpkg
 """
 from __future__ import annotations
 
@@ -159,7 +159,7 @@ def clean_schema(
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Stream-clean a GeoPackage to the 36-column v4_final schema via ogr2ogr."
+        description="Stream-clean a GeoPackage to the 36-column v5_final schema via ogr2ogr."
     )
     parser.add_argument("--input", required=True, type=Path, help="Input GeoPackage")
     parser.add_argument("--output", required=True, type=Path, help="Output GeoPackage")

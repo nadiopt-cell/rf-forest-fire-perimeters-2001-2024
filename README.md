@@ -1,21 +1,21 @@
 # Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25337579.svg)](https://doi.org/10.5281/zenodo.25337579)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25420321.svg)](https://doi.org/10.5281/zenodo.25420321)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nadiopt-cell/rf-forest-fire-perimeters-2001-2024/blob/main/notebooks/quickstart_colab.ipynb)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
-Open, reproducible code accompanying the dataset **`fires_rf_forest_2001_2024_v4_final.gpkg`** (Zenodo, CC BY 4.0) and the data paper *"Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals, 2001–2024"* published in *Forestry Information (Lesokhozyaystvennaya informatsiya)*.
+Open, reproducible code accompanying the dataset **`fires_rf_forest_2001_2024_v5_final.gpkg`** (Zenodo, CC BY 4.0) and the data paper *"Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals, 2001–2024"* published in *Forestry Information (Lesokhozyaystvennaya informatsiya)*.
 
 ## Dataset at a glance
 
 | Property | Value |
 | --- | --- |
-| Version | `v4_final` (4.0) |
+| Version | `v5_final` (5.0) |
 | Temporal coverage | 2001–2024 (24 fire seasons) |
 | Spatial coverage | European Russia and the Urals (polygon centroids 28.00°E–66.05°E, 50.00°N–69.87°N) |
-| Polygons | 405,031 |
-| Total burned area | 27.71 Mha (26.10 Mha excluding `carry_over`, `date_tier == -1`) |
+| Polygons | 440,470 |
+| Total burned area | 29.29 Mha (27.53 Mha excluding `carry_over`, `date_tier == -1`) |
 | Attributes | 36 attribute fields + geometry |
 | CRS / layer | `EPSG:4326` / `fires_rf_forest` |
 | Data license | CC BY 4.0 |
@@ -28,18 +28,20 @@ The dataset harmonizes 30 m annual burned-area perimeters from **GABAM** with su
 - **Tier −1** — previous-year `carry_over` artifacts mapped by GABAM with a one-year lag (separated so they cannot be mixed with current-year burns).
 - **Tier 0** — `pre_season_NBR` (inter-annual summer NBR decline confirms early burning, no synthetic date) and `undated` polygons.
 
-Overall, 71.6% of total burned area (19.83 Mha, 172,387 polygons) is dated within its mapping year (Tiers 1–3), 77.4% (21.44 Mha) is temporally attributed when including previous-year carry-over burns (Tiers 1–3 and −1), and 79.2% (21.96 Mha) has either a burn date or inter-annual spectral burn confirmation.
+Overall, 70.3% of total burned area (20.58 Mha, 183,585 polygons) is dated within its mapping year (Tiers 1–3), 76.3% (22.34 Mha) is temporally attributed when including previous-year carry-over burns (Tiers 1–3 and −1), and 78.4% (22.95 Mha) has either a burn date or inter-annual spectral burn confirmation.
 
 > **Terminology.** `forest2000_pct` and `forest_pre_pct` are **polygon tree-cover fractions** (percentage of polygon pixels with Hansen GFC `treecover2000 >= 20%`), not administrative forest cover / *lesistost*. Summer NBR drops on low-cover polygons are rejected because of **non-pyrogenic spectral interference** (crop harvesting, haying, herbaceous senescence).
 
 ## Data availability
 
-The dataset is hosted on Zenodo: **https://doi.org/10.5281/zenodo.25337579** (CC BY 4.0).
+The dataset is hosted on Zenodo: **https://doi.org/10.5281/zenodo.25420321** (CC BY 4.0; this version, v5.0). The concept DOI **https://doi.org/10.5281/zenodo.25337578** always resolves to the latest version.
+
+Version history: **v5.0 (`v5_final`, 2026-12-19)** — current release; v4.0 (`v4_final`, 2026-12-17) — archived previous release.
 
 Data files are not stored in this repository (see `.gitignore`):
 
-- `fires_rf_forest_2001_2024_v4_final.gpkg` — master GeoPackage (405,031 polygons, layer `fires_rf_forest`, 36 attributes + geometry, `EPSG:4326`);
-- `summary_2001_2024_v4_final.csv` — annual summary statistics (2001–2024).
+- `fires_rf_forest_2001_2024_v5_final.gpkg` — master GeoPackage (440,470 polygons, layer `fires_rf_forest`, 36 attributes + geometry, `EPSG:4326`);
+- `summary_2001_2024_v5_final.csv` — annual summary statistics (2001–2024).
 
 Download the GeoPackage into `./data/` (or let the [Quick Start notebook](notebooks/quickstart_colab.ipynb) download it from Zenodo).
 
@@ -107,7 +109,7 @@ Click **Open in Colab** above or open [`notebooks/quickstart_colab.ipynb`](noteb
 import geopandas as gpd
 
 # pyogrio engine is recommended for fast reading
-gdf = gpd.read_file("data/fires_rf_forest_2001_2024_v4_final.gpkg", engine="pyogrio", layer="fires_rf_forest")
+gdf = gpd.read_file("data/fires_rf_forest_2001_2024_v5_final.gpkg", engine="pyogrio", layer="fires_rf_forest")
 
 # 1. High-precision daily subset (FIRMS + MCD64A1), median uncertainty +-1 to +-2 days
 daily_fires = gdf[gdf["date_tier"].isin([1, 2])]
@@ -135,14 +137,14 @@ python src/nbr_detector.py \
     --year 2011 \
     --out data/nbr_detected_2011.csv
 
-# 3. Streaming schema cleanup to the reference 36-column v4_final schema
+# 3. Streaming schema cleanup to the reference 36-column v5_final schema
 python src/clean_schema_ogr2ogr.py \
     --input data/fires_rf_forest_raw.gpkg \
-    --output data/fires_rf_forest_2001_2024_v4_final.gpkg
+    --output data/fires_rf_forest_2001_2024_v5_final.gpkg
 
 # 4. Reproduce the four article figures (PNG 300 dpi + PDF)
 python src/make_figures.py \
-    --gpkg data/fires_rf_forest_2001_2024_v4_final.gpkg \
+    --gpkg data/fires_rf_forest_2001_2024_v5_final.gpkg \
     --val-dir data/nbr_val_firms_2001_2024 \
     --out-dir figures
 ```
@@ -170,7 +172,7 @@ python src/make_figures.py \
 
 ## Important usage notes
 
-1. **Exclude `date_tier == -1` (`carry_over`) when computing annual or cumulative burned-area totals.** These 34,800 polygons (5.8% of total area) are year `Y - 1` burns mapped with a one-year lag by GABAM; their current-year `start_date`/`end_date` are `NULL` and the previous-year date is stored in `co_start_date`.
+1. **Exclude `date_tier == -1` (`carry_over`) when computing annual or cumulative burned-area totals.** These 37,371 polygons (6.0% of total area) are year `Y - 1` burns mapped with a one-year lag by GABAM; their current-year `start_date`/`end_date` are `NULL` and the previous-year date is stored in `co_start_date`.
 2. **Match analysis scale to dating tier:**
    - daily fire–weather / ignition analysis: `date_tier.isin([1, 2])` (or `date_unc_d <= 2`);
    - monthly / seasonal fire regime: `date_tier.isin([1, 2, 3])`, accounting for `date_unc_d`;
@@ -185,18 +187,18 @@ python src/make_figures.py \
 If you use the dataset, please cite the Zenodo record and the accompanying article.
 
 ```bibtex
-@dataset{rf_forest_fire_perimeters_2001_2024_v4_final,
+@dataset{rf_forest_fire_perimeters_2001_2024_v5_final,
   author    = {Vladimirova, Nadezhda and Malakhova, Ekaterina},
   title     = {Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {4.0 (v4_final)},
-  doi       = {10.5281/zenodo.25337579},
-  url       = {https://doi.org/10.5281/zenodo.25337579}
+  version   = {5.0 (v5_final)},
+  doi       = {10.5281/zenodo.25420321},
+  url       = {https://doi.org/10.5281/zenodo.25420321}
 }
 ```
 
-> Vladimirova, N., & Malakhova, E. (2026). *Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25337579
+> Vladimirova, N., & Malakhova, E. (2026). *Multi-Tier Dated Forest Fire Perimeter Dataset for European Russia and the Urals (2001–2024)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25420321
 
 > Vladimirova, N., & Malakhova, E. (2026). Multi-tier dated forest fire perimeter dataset for European Russia and the Urals, 2001–2024. *Forestry Information (Lesokhozyaystvennaya informatsiya)* — citation to be added upon publication.
 

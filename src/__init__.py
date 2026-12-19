@@ -7,7 +7,7 @@ import importlib.util
 from pathlib import Path
 from types import ModuleType
 
-__version__ = "4.0.0"
+__version__ = "5.0.0"
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
