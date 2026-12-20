@@ -1,0 +1,56 @@
+# Configuration for 30m Forest Fire Dataset (European Russia & Urals, 2001–2024, v6_final)
+
+gee:
+  project_id: "your-gee-project-id"
+  drive_gabam_folder: "gabam_vectors"
+  drive_mcd64a1_folder: "mcd64a1_etr_ural"
+  drive_nbr_folder: "nbr_composites_2001_2024"
+
+paths:
+  raw_gabam_dir: "data/raw/gabam_vectors"
+  raw_hansen_dir: "data/raw/hansen_gfc"
+  raw_firms_modis_dir: "data/raw/modis_firms"
+  raw_firms_viirs_dir: "data/raw/viirs_firms"
+  raw_mcd64a1_dir: "data/raw/mcd64a1"
+  raw_firecci_dir: "data/raw/firecci"
+  raw_nbr_csv_dir: "data/raw/nbr_gee_csv"
+  ne_countries_zip: "data/raw/ne_10m_admin_0_countries.zip"
+
+  step1_forest_yearly_dir: "data/processed/01_forest_yearly"
+  step2_firms_mcd_co_dir: "data/processed/02_firms_mcd_co_yearly"
+  step3_v5_yearly_dir: "data/processed/03_v5_yearly"
+  step4_v6_yearly_dir: "data/processed/04_v6_final_yearly"
+
+  v6_master_gpkg: "data/processed/master/fires_rf_forest_2001_2024_v6_final.gpkg"
+  summary_csv: "data/processed/master/summary_2001_2024_v6_final.csv"
+  figures_dir: "outputs/figures"
+
+params:
+  start_year: 2001
+  end_year: 2024
+  roi_bbox: [28.0, 50.0, 66.0, 70.0]
+  roi_bbox_pad: [27.5, 49.5, 66.5, 70.5]
+  albers_crs: "+proj=aea +lat_0=50 +lon_0=47 +lat_1=55 +lat_2=65 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
+
+  # Filtering & forest cover (Hansen GFC)
+  min_area_ha: 1.0
+  tree_cover_thresh: 20
+  min_forest2000_pct: 10.0
+
+  # Tier 1: NASA FIRMS
+  modis_buffer_m: 1000.0
+  viirs_buffer_m: 375.0
+  modis_min_conf: 30
+  episode_gap_days: 14
+
+  # Tier 3: Optical NBR (Landsat / Sentinel-2)
+  nbr_dnbr_min: 0.15
+  nbr_max_gap_days: 64
+  nbr_persist_min: 0.10
+  nbr_summer_forest_min: 70.0
+  pre_season_dnbr_min: 0.20
+
+  # Tier 2 & Tier 4 (v6_final cascade)
+  cci_min_conf: 1
+  inherit_radius_m: 500.0
+  allow_pre_season_update: true

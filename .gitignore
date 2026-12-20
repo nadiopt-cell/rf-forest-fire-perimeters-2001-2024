@@ -1,37 +1,18 @@
-# ---- Data (hosted on Zenodo, never commit) ----
+# Data and large outputs
+data/
+outputs/
 *.gpkg
-*.gpkg-wal
-*.gpkg-shm
+*.geojson
 *.tif
 *.tiff
-*.zip
-*.shp
-*.shx
-*.dbf
-*.prj
-*.geojson
-*.parquet
 *.csv
-!summary_*.csv
-data/
-figures/
+*.zip
+*.parquet
 
-# ---- Local configuration and secrets ----
-config.py
-.env
-.env.*
-
-# ---- Python ----
+# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
 .venv/
 venv/
-.pytest_cache/
 .ipynb_checkpoints/
-
-# ---- OS / editors ----
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
